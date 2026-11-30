@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GetOnTalent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="GetOnTalent is a Dartford-based recruitment team specialising in contract hires for AI, cloud, software, integration and data engineering roles across the UK.">
+<meta property="og:title" content="GetOnTalent: contract talent for engineering, data and AI">
+<meta property="og:description" content="Technical recruiters sourcing the best-fit contractors for AI, cloud, software, integration and data roles. Based in Dartford, Kent.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ff7a1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident company landing page, crisp not loud
+   IDEA a recruiter's sourcing pipeline: a wide talent pool filtered by specialists into a short, exact shortlist
+   PICTURE full-width hero drawing of hundreds of candidate dots flowing through five specialism gates into three orange shortlisted people
+   COLOUR white ground, black ink, orange #ff7a1a, green #16a34a, pink #ff4f9a as a working trio; night #111
+   TYPE Outfit 600 display + Inter text
+   LAYOUT laptop: nav, title across the top of the blue band with CTA on its right, pipeline drawing beneath full width; phone: title, drawing, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#f4f4f4);--soft:light-dark(#555555,#b5b5b5);--sky:var(--bg);--skyink:var(--ink);--pale:light-dark(#fff0f6,#24141c);--mint:light-dark(#eaf8f0,#12231a);--line:light-dark(#e6e6e6,#2c2c2c);--or:#ff7a1a;--gr:#16a34a;--pk:#ff4f9a;--dot:var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:21px}
+p{margin:0}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--sky);z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sky);color:var(--skyink);padding:12px max(5vw,16px,env(safe-area-inset-right,0px)) 12px max(5vw,16px,env(safe-area-inset-left,0px));border-bottom:1px solid color-mix(in srgb,var(--skyink) 12%,transparent)}
+nav .in{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo{font:700 22px Outfit,sans-serif;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.mark{display:inline-flex;gap:3px;align-items:flex-end}
+.mark i{width:9px;border-radius:5px;display:block}
+.mark i:nth-child(1){height:12px;background:var(--gr)}
+.mark i:nth-child(2){height:18px;background:var(--pk)}
+.mark i:nth-child(3){height:24px;background:var(--or)}
+.logo b{font-weight:700}.logo b span{color:var(--or)}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px}
+.links a{text-decoration:none;opacity:.85}
+.links a:hover{opacity:1;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn.or{background:var(--or);color:#1b0d02}
+.hero{border-bottom:1px solid var(--line)}
+.btn.or:hover{background:#ff8f3d}
+.btn.ghost{border-color:currentColor;background:transparent;color:inherit}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+.hero{background:var(--sky);color:var(--skyink);padding-bottom:0}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(40px,6vw,72px);max-width:13ch}
+.lede{font-size:18px;max-width:46ch;margin-bottom:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.fig{position:relative;height:clamp(260px,30vw,380px);margin-top:28px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:500 14px Inter,sans-serif;fill:var(--skyink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
+.facts div{padding:18px 20px 22px 0;border-top:4px solid var(--or);margin-top:-1px}
+.facts div:nth-child(2){border-color:var(--gr)}
+.facts div:nth-child(3){border-color:var(--pk)}
+.facts b{display:block;font:600 22px Outfit,sans-serif}
+.facts span{font-size:15px;opacity:.85}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:36px}
+.head p{color:var(--soft);font-size:17px}
+.svc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.svc article{padding:22px 20px 26px 0;border-right:1px solid var(--line);padding-left:20px}
+.svc article:first-child{padding-left:0}
+.svc article:last-child{border-right:0}
+.svc svg{width:52px;height:52px;margin-bottom:14px}
+.svc h3{margin-bottom:10px}
+.svc p{color:var(--soft);font-size:15px;margin-bottom:12px}
+.svc ul{margin:0;padding:0;list-style:none;font-size:14px}
+.svc li{padding:5px 0;border-top:1px solid var(--line)}
+.team{background:var(--pale)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.tgrid h2{margin-bottom:18px}
+.tgrid>div>p{color:var(--soft);font-size:17px;margin-bottom:20px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps svg{width:44px;height:44px}
+.steps b{display:block;font:600 19px Outfit,sans-serif;margin-bottom:4px}
+.steps span{color:var(--soft);font-size:15px}
+.points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:0;padding:0;list-style:none}
+.points li{padding-left:22px;position:relative;font-size:15px}
+.points li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--or)}
+.points li:nth-child(3n+2)::before{background:var(--gr)}
+.points li:nth-child(3n)::before{background:var(--pk)}
+.card:nth-child(4n+1){border-top:4px solid var(--or)}.cg .card:nth-child(2){border-top:4px solid var(--gr)}.cg .card:nth-child(3){border-top:4px solid var(--pk)}.cg .card:nth-child(4){border-top:4px solid var(--ink)}
+.contract .cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg)}
+.card b{display:block;font:600 19px Outfit,sans-serif;margin-bottom:8px}
+.card p{color:var(--soft);font-size:15px}
+.both{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
+.both .card{background:var(--mint);border:0}
+.both .card+.card{background:var(--pale)}
+.both h3{margin-bottom:10px}
+.both p{margin-bottom:14px}
+.base{background:var(--ink);color:var(--bg)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.base p{opacity:.85;font-size:17px;margin-top:16px;max-width:50ch}
+.map{position:relative;height:300px}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.map text{font:500 14px Inter,sans-serif;paint-order:stroke;stroke:var(--ink);stroke-width:4px}
+.cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+.cgrid>div>p{color:var(--soft);font-size:17px;margin:16px 0 22px}
+.det{display:grid;gap:12px;font-size:16px}
+.det div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.det dt{color:var(--soft)}
+.det dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--mint)}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px Inter,sans-serif;padding:11px 12px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{display:flex;align-items:center;gap:8px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--bg)}
+.seg input{width:auto;margin:0;accent-color:var(--or)}
+.ok{grid-column:1/-1;background:var(--bg);border-left:4px solid var(--or);padding:14px 16px;border-radius:8px;font-size:15px}
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--soft)}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer .logo{color:var(--ink);font-size:19px}
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}.svc article{border:0;border-top:2px solid var(--ink);padding-left:0}.svc article:last-child{grid-column:1/-1}.contract .cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.top,.head,.tgrid,.bgrid,.cgrid,.both{grid-template-columns:minmax(0,1fr)}.links{display:none}nav .btn{margin-left:auto}.head{gap:12px}.facts div{padding-right:10px}.facts b{font-size:18px}}
+@media(max-width:760px){.qa{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.svc,.contract .cg,.points,form{grid-template-columns:minmax(0,1fr)}.svc article:last-child{grid-column:auto}.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top-width:3px}.facts span{font-size:14px;text-align:right}form{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow,.pick{animation:none!important}}
+.flow{animation:drift 9s linear infinite}
+.pick{transform-box:fill-box;transform-origin:center;animation:pop 3s ease-in-out infinite}
+.pick:nth-of-type(2){animation-delay:.4s}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.faq{background:var(--mint)}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.qa details{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:16px 0}
+.qa summary{font:600 18px Outfit,sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.qa summary::after{content:"+";font-size:24px;line-height:1;color:var(--or)}
+.qa details[open] summary::after{content:"\2212"}
+.qa p{color:var(--soft);margin-top:10px;font-size:15px}
+.ok a{color:var(--ink);font-weight:600}
+@keyframes drift{to{stroke-dashoffset:-60}}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="logo" href="#top" aria-label="GetOnTalent home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>GetOn<span>Talent</span></b></a>
+  <div class="links"><a href="#services">Services</a><a href="#how">How we work</a><a href="#contract">Contract hires</a><a href="#dartford">Dartford</a><a href="#faq">FAQ</a></div>
+  <a class="btn or" href="#contact">Hire talent</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="in">
+  <div class="top">
+    <h1>Specialist contractors for engineering, data and AI</h1>
+    <div>
+      <p class="lede">A team of technical recruiters in Dartford who speak your stack, source the people who fit your brief, and get them started fast.</p>
+      <div class="cta"><a class="btn or" href="#contact">Send us a brief</a><a class="btn ghost" href="#candidates">Find a contract</a></div>
+    </div>
+  </div>
+  <div class="fig" id="pipe" role="img" aria-label="A wide pool of candidates filtered through five specialisms into a three-person shortlist"></div>
+  <div class="facts">
+    <div><b>Contract first</b><span>Day-rate and fixed-term hires</span></div>
+    <div><b>5 specialisms</b><span>Cloud, software, integration, data, AI</span></div>
+    <div><b>Dartford, Kent</b><span>Serving London and the UK</span></div>
+  </div>
+</div></header>
+
+<section class="band" id="services"><div class="in">
+  <div class="head">
+    <h2>Five specialisms, one focused team</h2>
+    <p>We only recruit in the fields we know well, so every shortlist is screened by someone who understands the work.</p>
+  </div>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band team" id="how"><div class="in tgrid">
+  <div>
+    <h2>Technical recruiters, not keyword matchers</h2>
+    <p>Our recruiters come from technology backgrounds. They read a job spec the way your engineering lead does, then go out and find the people who can actually deliver it.</p>
+    <ul class="points">
+      <li>Each recruiter owns one specialism</li>
+      <li>Skills checked in a technical conversation</li>
+      <li>Sourcing beyond job boards and CV databases</li>
+      <li>One point of contact from brief to start</li>
+      <li>Honest advice on rates and market supply</li>
+      <li>A shortlist you can interview, not a pile of CVs</li>
+    </ul>
+  </div>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section class="band contract" id="contract"><div class="in">
+  <div class="head">
+    <h2>Specialists in contract hires</h2>
+    <p>When a project needs expertise now, a permanent hiring cycle is too slow. Contracting is all we focus on, so we know how to do it well.</p>
+  </div>
+  <div class="cg">
+    <div class="card"><b>Fast starts</b><p>Contractors who are available now or on short notice, ready to join your sprint.</p></div>
+    <div class="card"><b>IR35 aware</b><p>We help you think through status questions early, so roles are set up properly from day one.</p></div>
+    <div class="card"><b>Flexible terms</b><p>Short engagements, long programmes, extensions and scale-ups as the work changes.</p></div>
+    <div class="card"><b>Ongoing care</b><p>We stay in touch through the assignment, handling renewals and replacements.</p></div>
+  </div>
+  <div class="both" id="candidates">
+    <div class="card"><h3>For hiring managers</h3><p>Tell us the skills, the day-rate range and the start date. We come back with a short list of people we have spoken to and vetted.</p><a class="btn or" href="#contact">Send a brief</a></div>
+    <div class="card"><h3>For contractors</h3><p>Looking for your next cloud, software, data or AI contract? Register with a recruiter who knows your field and will represent you properly.</p><a class="btn ghost" href="#contact">Register with us</a></div>
+  </div>
+</div></section>
+
+<section class="band base" id="dartford"><div class="in bgrid">
+  <div>
+    <h2>Based in Dartford</h2>
+    <p>We sit at the meeting point of Kent, Essex and London, by the M25 and the Thames crossing. That puts the City, Canary Wharf and the Thames Gateway within easy reach, and we recruit for remote and hybrid roles across the UK.</p>
+  </div>
+  <div class="map" id="map" role="img" aria-label="Simple map showing Dartford beside the Thames, east of London"></div>
+</div></section>
+
+<section class="band faq" id="faq"><div class="in">
+  <div class="head"><h2>Questions we often hear</h2><p>Straight answers for hiring managers and contractors. Ask us anything else when you get in touch.</p></div>
+  <div class="qa">
+    <details open><summary>How quickly can you send a shortlist?</summary><p>It depends on the skills and the market, but we start sourcing as soon as we have agreed the brief, and we tell you up front how hard the role is likely to be to fill.</p></details>
+    <details><summary>Do you only place contractors?</summary><p>Contract hires are our specialism and where most of our work is. If you also need a permanent hire in one of our five areas, talk to us.</p></details>
+    <details><summary>How do you handle IR35?</summary><p>We raise status questions at the brief stage so the role is set up correctly. The status decision stays with the client, and we point you to proper guidance where it helps.</p></details>
+    <details><summary>Can you hire a whole team?</summary><p>Yes. We can staff a squad across disciplines, for example cloud, data and integration engineers for one programme, with a single point of contact.</p></details>
+    <details><summary>Do you cover remote and hybrid roles?</summary><p>Yes. We are based in Dartford and know London and the South East well, and we recruit for remote and hybrid contracts across the UK.</p></details>
+    <details><summary>I am a contractor. What happens after I register?</summary><p>A recruiter who knows your field will call you to understand your skills, rate and availability, then only put you forward for roles that genuinely fit.</p></details>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="in cgrid">
+  <div>
+    <h2>Tell us what you need</h2>
+    <p>Share a role or a whole team requirement. A specialist recruiter will reply with next steps.</p>
+    <dl class="det">
+      <div><dt>Email</dt><dd>hello@getontalent.example</dd></div>
+      <div><dt>Phone</dt><dd>01632 960 123</dd></div>
+      <div><dt>Office</dt><dd>Dartford, Kent, United Kingdom</dd></div>
+      <div><dt>Hours</dt><dd>Monday to Friday, 8:30 to 18:00</dd></div>
+    </dl>
+    <p class="note">Email and phone are sample placeholders until the real details are ready.</p>
+  </div>
+  <form id="f">
+    <div class="full"><span style="font-size:14px;font-weight:500">I am</span>
+      <div class="seg" style="margin-top:6px"><label><input type="radio" name="who" id="who-h" value="hiring" checked>Hiring</label><label><input type="radio" name="who" id="who-c" value="contractor">Looking for a contract</label></div>
+    </div>
+    <label>Name<input id="nm" required autocomplete="name"></label>
+    <label>Work email<input id="em" type="email" required autocomplete="email"></label>
+    <label>Specialism<select id="sp"><option>AI consultants</option><option>Cloud Engineering</option><option>Software Development</option><option>Integration Engineering</option><option>Data Engineering &amp; Analytics</option></select></label>
+    <label>Start date<input id="st" placeholder="e.g. within 2 weeks"></label>
+    <label class="full">Brief<textarea id="br" placeholder="Skills, day-rate range, duration, location or remote"></textarea></label>
+    <div class="full"><button class="btn or" type="submit">Send</button></div>
+    <div class="ok" id="ok" hidden></div>
+  </form>
+</div></section>
+
+<footer class="band"><div class="in">
+  <a class="logo" href="#top" aria-label="GetOnTalent home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>GetOn<span>Talent</span></b></a>
+  <span>Contract recruitment for Engineering, Technology, Data and AI</span>
+  <span>Dartford, Kent</span>
+  <span>© 2026 GetOnTalent</span>
+</div></footer>
+
+<script>
+{
+const S=[
+ {t:'AI consultants',d:'People who take AI from idea to production.',k:['ML and LLM engineers','AI strategy and governance','MLOps'],i:'<circle cx="26" cy="26" r="9" fill="var(--or)"/><g stroke="currentColor" stroke-width="2.5" fill="none"><circle cx="26" cy="26" r="20"/><path d="M26 6v8M26 38v8M6 26h8M38 26h8"/></g>'},
+ {t:'Cloud Engineering',d:'Builders and keepers of your platform.',k:['AWS, Azure, GCP','DevOps and SRE','Platform and security'],i:'<path d="M14 38a10 10 0 0 1 1-20 13 13 0 0 1 25 4 8 8 0 0 1-1 16z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="38" cy="38" r="7" fill="var(--or)"/>'},
+ {t:'Software Development',d:'Engineers who ship and maintain products.',k:['Back end and front end','Full stack and mobile','Tech leads'],i:'<path d="M18 16 6 26l12 10M34 16l12 10-12 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M29 12 23 40" stroke="var(--or)" stroke-width="4" stroke-linecap="round"/>'},
+ {t:'Integration Engineering',d:'Specialists who make systems talk.',k:['APIs and middleware','MuleSoft, Boomi, Kafka','ERP and CRM links'],i:'<g fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="18" width="14" height="16" rx="3"/><rect x="33" y="18" width="14" height="16" rx="3"/></g><path d="M19 26h14" stroke="var(--or)" stroke-width="4"/>'},
+ {t:'Data Engineering & Analytics',d:'From raw pipelines to decisions.',k:['Data engineers and architects','Databricks, Snowflake','BI and analytics'],i:'<g fill="currentColor"><rect x="8" y="28" width="8" height="16" rx="2"/><rect x="22" y="18" width="8" height="26" rx="2"/></g><rect x="36" y="8" width="8" height="36" rx="2" fill="var(--or)"/>'}
+];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const AC=['var(--or)','var(--gr)','var(--pk)','var(--or)','var(--gr)'];
+document.getElementById('svc').innerHTML=S.map((s,x)=>`<article><svg viewBox="0 0 52 52" aria-hidden="true">${s.i.replace(/var\(--or\)/g,AC[x])}</svg><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><ul>${s.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></article>`).join('');
+
+const ST=[
+ ['Understand the demand','A specialist recruiter talks through the role, the team and the outcomes you need.'],
+ ['Source widely','We search our network, communities and referrals, not just people who are actively applying.'],
+ ['Screen technically','Every candidate has a skills conversation with a recruiter who knows the field.'],
+ ['Shortlist the best fit','You see a few strong people with notes on why each one fits.'],
+ ['Start and support','We handle offers, onboarding paperwork and check in through the contract.']
+];
+document.getElementById('steps').innerHTML=ST.map((s,n)=>`<li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="${['var(--ink)','var(--gr)','var(--pk)','var(--or)','var(--ink)'][n]}"/>${Array.from({length:5-n},(_,j)=>`<circle cx="${22+(j-(4-n)/2)*6}" cy="22" r="2.4" fill="var(--bg)"/>`).join('')}</svg><div><b>${s[0]}</b><span>${s[1]}</span></div></li>`).join('');
+
+const pipe=document.getElementById('pipe');
+const drawPipe=()=>{
+  const W=pipe.clientWidth,H=pipe.clientHeight,narrow=W<620;
+  let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+  const poolW=W*(narrow?.36:.32),gx=W*(narrow?.42:.52),endX=W*(narrow?.86:.85),cy=H*.5;
+  const names=narrow?['AI','Cloud','Software','Integration','Data']:['AI consultants','Cloud','Software','Integration','Data & Analytics'];
+  const GC=['var(--or)','var(--gr)','var(--pk)','var(--ink)','var(--gr)'];const gY=names.map((_,i)=>H*(.12+i*.19));
+  let o='';
+  const n=narrow?110:220;
+  for(let i=0;i<n;i++){const x=8+r()*(poolW-16),y=10+r()*(H-20);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.2+r()*2.6).toFixed(1)}" fill="${['var(--gr)','var(--pk)','var(--ink)'][i%3]}" opacity="${(.5+r()*.45).toFixed(2)}"/>`}
+  gY.forEach((y,i)=>{
+    o+=`<path class="flow" d="M${poolW} ${(H*(.15+i*.17)).toFixed(1)} C ${poolW+60} ${y} ${gx-80} ${y} ${gx-12} ${y}" fill="none" stroke="var(--skyink)" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 9"/>`;
+    o+=`<path d="M${gx+12} ${y} C ${gx+90} ${y} ${endX-110} ${cy} ${endX-40} ${cy}" fill="none" stroke="var(--skyink)" stroke-opacity=".5" stroke-width="2.5"/>`;
+    o+=`<rect x="${gx-12}" y="${y-13}" width="24" height="26" rx="6" fill="${GC[i]}"/>`;
+    o+=`<text x="${gx+20}" y="${y-18}" text-anchor="start">${names[i]}</text>`;
+  });
+  for(let j=0;j<3;j++){const y=cy+(j-1)*Math.min(64,H*.22),x=endX+(j==1?18:0);
+    o+=`<g class="pick"><circle cx="${x}" cy="${y}" r="22" fill="var(--or)"/><circle cx="${x}" cy="${y-6}" r="7" fill="#1b0d02" opacity=".85"/><path d="M${x-12} ${y+15} a12 10 0 0 1 24 0" fill="#1b0d02" opacity=".85"/></g>`}
+  o+=`<text x="${endX+8}" y="${cy+Math.min(64,H*.22)+48}" text-anchor="middle" font-weight="600">Shortlist</text>`;
+  o+=`<text x="10" y="${H-6}">${narrow?'Talent pool':'The wider talent pool'}</text>`;
+  pipe.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${o}</svg>`;
+};
+const ro=new ResizeObserver(drawPipe);ro.observe(pipe);
+
+const map=document.getElementById('map');
+const drawMap=()=>{
+  const W=map.clientWidth,H=map.clientHeight;
+  const river=`M0 ${H*.42} C ${W*.2} ${H*.5} ${W*.3} ${H*.32} ${W*.48} ${H*.42} S ${W*.7} ${H*.62} ${W*.85} ${H*.5} S ${W} ${H*.4} ${W} ${H*.4}`;
+  const ring=`<ellipse cx="${W*.4}" cy="${H*.45}" rx="${W*.34}" ry="${H*.38}" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 6"/>`;
+  const dx=W*.72,dy=H*.58;
+  map.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    ${ring}
+    <path d="${river}" fill="none" stroke="var(--gr)" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="${W*.3}" cy="${H*.38}" r="8" fill="currentColor"/>
+    <text x="${W*.3}" y="${H*.38-18}" text-anchor="middle" fill="currentColor">Central London</text>
+    <circle cx="${W*.46}" cy="${H*.34}" r="6" fill="currentColor" opacity=".7"/>
+    <text x="${W*.52}" y="${H*.34-16}" text-anchor="middle" fill="currentColor" opacity=".85">Canary Wharf</text>
+    <circle cx="${dx}" cy="${dy}" r="22" fill="var(--or)" opacity=".25"/>
+    <circle cx="${dx}" cy="${dy}" r="11" fill="var(--or)"/>
+    <text x="${dx}" y="${dy+38}" text-anchor="middle" fill="currentColor" font-weight="600">Dartford</text>
+    <text x="${W*.74}" y="${H*.22}" text-anchor="middle" fill="currentColor" opacity=".75">Essex</text>
+    <text x="${W*.86}" y="${H*.85}" text-anchor="middle" fill="currentColor" opacity=".75">Kent</text>
+    <text x="${W*.12}" y="${H*.93}" fill="currentColor" opacity=".75">M25</text>
+  </svg>`;
+};
+const ro2=new ResizeObserver(drawMap);ro2.observe(map);
+
+const f=document.getElementById('f'),ok=document.getElementById('ok');
+f.addEventListener('submit',e=>{e.preventDefault();
+  const nm=document.getElementById('nm').value.trim(),sp=document.getElementById('sp').value;
+  const who=document.getElementById('who-c').checked?'Contractor registration':'Hiring enquiry';
+  const body=[`Name: ${nm}`,`Email: ${document.getElementById('em').value.trim()}`,`Specialism: ${sp}`,`Start: ${document.getElementById('st').value.trim()}`,'',document.getElementById('br').value.trim()].join('\n');
+  const href='mailto:hello@getontalent.example?subject='+encodeURIComponent(`${who}: ${sp}`)+'&body='+encodeURIComponent(body);
+  ok.textContent=`Thanks ${nm}. Your ${sp} enquiry is ready. `;
+  const a=document.createElement('a');a.href=href;a.textContent='Open it in your email app';ok.append(a,document.createTextNode(' or email hello@getontalent.example directly.'));
+  ok.hidden=false;
+});
+}
+</script>
+</body>
+</html>
