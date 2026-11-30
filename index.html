@@ -1,13 +1,9 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>GetOnTalent</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="GetOnTalent is a Dartford-based recruitment team specialising in contract hires for AI, cloud, software, integration and data engineering roles across the UK.">
+<meta name="description" content="GetOnTalent is a London-based recruitment team specialising in contract hires for AI, cloud, software, integration and data engineering roles across the UK.">
 <meta property="og:title" content="GetOnTalent: contract talent for engineering, data and AI">
-<meta property="og:description" content="Technical recruiters sourcing the best-fit contractors for AI, cloud, software, integration and data roles. Based in Dartford, Kent.">
+<meta property="og:description" content="Technical recruiters sourcing the best-fit contractors for AI, cloud, software, integration and data roles. Based in London.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ff7a1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,6 +100,13 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .base{background:var(--ink);color:var(--bg)}
 .bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .base p{opacity:.85;font-size:17px;margin-top:16px;max-width:50ch}
+.addr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:18px;padding:28px}
+.addr b{font:600 24px Outfit,sans-serif;display:block}
+.addr p{margin:6px 0 14px;font-size:20px;opacity:1;line-height:1.35}
+.addr a{display:block;color:var(--bg);font-weight:500;margin-top:4px;overflow-wrap:anywhere}
+.pin{position:relative;width:64px;height:64px;display:grid;place-items:center}
+.pin i{width:26px;height:26px;border-radius:50%;background:var(--or);box-shadow:0 0 0 6px var(--pk),0 0 0 12px var(--gr);position:relative;z-index:1}
+.pin::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--or);animation:ping 2.2s ease-out infinite}
 .map{position:relative;height:300px}
 .map>svg{position:absolute;inset:0;width:100%;height:100%}
 .map text{font:500 14px Inter,sans-serif;paint-order:stroke;stroke:var(--ink);stroke-width:4px}
@@ -129,9 +132,35 @@ footer .logo{color:var(--ink);font-size:19px}
 @media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}.svc article{border:0;border-top:2px solid var(--ink);padding-left:0}.svc article:last-child{grid-column:1/-1}.contract .cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.top,.head,.tgrid,.bgrid,.cgrid,.both{grid-template-columns:minmax(0,1fr)}.links{display:none}nav .btn{margin-left:auto}.head{gap:12px}.facts div{padding-right:10px}.facts b{font-size:18px}}
 @media(max-width:760px){.qa{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.addr{grid-template-columns:minmax(0,1fr);padding:22px;gap:14px}.pin{width:44px;height:44px}.pin i{width:18px;height:18px}}
 @media(max-width:560px){.svc,.contract .cg,.points,form{grid-template-columns:minmax(0,1fr)}.svc article:last-child{grid-column:auto}.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top-width:3px}.facts span{font-size:14px;text-align:right}form{padding:18px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow,.pick{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.tick{transform:none}}
 .flow{animation:drift 9s linear infinite}
+.fl{transform-box:fill-box;animation:float 6s ease-in-out infinite alternate}
+@keyframes float{from{transform:translate(0,0)}to{transform:translate(6px,-8px)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.gate{transform-box:fill-box;transform-origin:center;animation:gate 3.5s ease-in-out infinite}
+@keyframes gate{0%,30%,100%{transform:scale(1)}38%{transform:scale(1.25)}46%{transform:scale(1)}}
+.tick{transform-box:fill-box;transform-origin:center;animation:tick 3s ease-in-out infinite}
+@keyframes tick{0%,20%{transform:scale(0)}30%,85%{transform:scale(1)}100%{transform:scale(0)}}
+.rv{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(22px);opacity:.25}to{transform:none;opacity:1}}
+.hero h1{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.lede,.cta{animation:rise .8s .15s cubic-bezier(.2,.7,.2,1) both}
+.btn{transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.svc article svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.svc article:hover svg{transform:rotate(-8deg) scale(1.15)}
+.card{transition:transform .2s,box-shadow .2s}
+.cg .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px -14px color-mix(in srgb,var(--ink) 50%,transparent)}
+.mark i{transition:height .3s}
+.logo:hover .mark i:nth-child(1){height:24px}.logo:hover .mark i:nth-child(3){height:12px}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out infinite}
+@keyframes ping{from{transform:scale(.5);opacity:.6}to{transform:scale(2.4);opacity:0}}
+.river{stroke-dasharray:18 10;animation:drift 4s linear infinite}
+.steps li svg circle+circle{animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
 .pick{transform-box:fill-box;transform-origin:center;animation:pop 3s ease-in-out infinite}
 .pick:nth-of-type(2){animation-delay:.4s}
 @keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
@@ -145,12 +174,11 @@ footer .logo{color:var(--ink);font-size:19px}
 .ok a{color:var(--ink);font-weight:600}
 @keyframes drift{to{stroke-dashoffset:-60}}
 </style>
-</head>
-<body>
 
+</head><body>
 <nav><div class="in">
   <a class="logo" href="#top" aria-label="GetOnTalent home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>GetOn<span>Talent</span></b></a>
-  <div class="links"><a href="#services">Services</a><a href="#how">How we work</a><a href="#contract">Contract hires</a><a href="#dartford">Dartford</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#services">Services</a><a href="#how">How we work</a><a href="#contract">Contract hires</a><a href="#london">London</a><a href="#faq">FAQ</a></div>
   <a class="btn or" href="#contact">Hire talent</a>
 </div></nav>
 
@@ -158,7 +186,7 @@ footer .logo{color:var(--ink);font-size:19px}
   <div class="top">
     <h1>Specialist contractors for engineering, data and AI</h1>
     <div>
-      <p class="lede">A team of technical recruiters in Dartford who speak your stack, source the people who fit your brief, and get them started fast.</p>
+      <p class="lede">A London team of technical recruiters who speak your stack, source the people who fit your brief, and get them started fast.</p>
       <div class="cta"><a class="btn or" href="#contact">Send us a brief</a><a class="btn ghost" href="#candidates">Find a contract</a></div>
     </div>
   </div>
@@ -166,7 +194,7 @@ footer .logo{color:var(--ink);font-size:19px}
   <div class="facts">
     <div><b>Contract first</b><span>Day-rate and fixed-term hires</span></div>
     <div><b>5 specialisms</b><span>Cloud, software, integration, data, AI</span></div>
-    <div><b>Dartford, Kent</b><span>Serving London and the UK</span></div>
+    <div><b>London based</b><span>Hiring across the UK</span></div>
   </div>
 </div></header>
 
@@ -211,12 +239,15 @@ footer .logo{color:var(--ink);font-size:19px}
   </div>
 </div></section>
 
-<section class="band base" id="dartford"><div class="in bgrid">
+<section class="band base" id="london"><div class="in bgrid">
   <div>
-    <h2>Based in Dartford</h2>
-    <p>We sit at the meeting point of Kent, Essex and London, by the M25 and the Thames crossing. That puts the City, Canary Wharf and the Thames Gateway within easy reach, and we recruit for remote and hybrid roles across the UK.</p>
+    <h2>Based in London</h2>
+    <p>Our office is in East London, close to the City, Canary Wharf and Stratford, where much of the UK's technology work happens. We meet clients and contractors in person when it helps, and we recruit for on-site, hybrid and remote contracts across the UK.</p>
   </div>
-  <div class="map" id="map" role="img" aria-label="Simple map showing Dartford beside the Thames, east of London"></div>
+  <div class="addr">
+    <span class="pin" aria-hidden="true"><i></i></span>
+    <div><b>GetOnTalent</b><p>10 Woodbine Pl<br>London E11 2RH</p><a href="tel:+442084712200">020 8471 2200</a><a href="mailto:mahesh.p@getontalent.com">mahesh.p@getontalent.com</a></div>
+  </div>
 </div></section>
 
 <section class="band faq" id="faq"><div class="in">
@@ -226,7 +257,7 @@ footer .logo{color:var(--ink);font-size:19px}
     <details><summary>Do you only place contractors?</summary><p>Contract hires are our specialism and where most of our work is. If you also need a permanent hire in one of our five areas, talk to us.</p></details>
     <details><summary>How do you handle IR35?</summary><p>We raise status questions at the brief stage so the role is set up correctly. The status decision stays with the client, and we point you to proper guidance where it helps.</p></details>
     <details><summary>Can you hire a whole team?</summary><p>Yes. We can staff a squad across disciplines, for example cloud, data and integration engineers for one programme, with a single point of contact.</p></details>
-    <details><summary>Do you cover remote and hybrid roles?</summary><p>Yes. We are based in Dartford and know London and the South East well, and we recruit for remote and hybrid contracts across the UK.</p></details>
+    <details><summary>Do you cover remote and hybrid roles?</summary><p>Yes. We are based in London and know the London market well, and we recruit for remote and hybrid contracts across the UK.</p></details>
     <details><summary>I am a contractor. What happens after I register?</summary><p>A recruiter who knows your field will call you to understand your skills, rate and availability, then only put you forward for roles that genuinely fit.</p></details>
   </div>
 </div></section>
@@ -236,12 +267,11 @@ footer .logo{color:var(--ink);font-size:19px}
     <h2>Tell us what you need</h2>
     <p>Share a role or a whole team requirement. A specialist recruiter will reply with next steps.</p>
     <dl class="det">
-      <div><dt>Email</dt><dd>hello@getontalent.example</dd></div>
-      <div><dt>Phone</dt><dd>01632 960 123</dd></div>
-      <div><dt>Office</dt><dd>Dartford, Kent, United Kingdom</dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:mahesh.p@getontalent.com">mahesh.p@getontalent.com</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+442084712200">020 8471 2200</a></dd></div>
+      <div><dt>Address</dt><dd>10 Woodbine Pl, London E11 2RH</dd></div>
       <div><dt>Hours</dt><dd>Monday to Friday, 8:30 to 18:00</dd></div>
     </dl>
-    <p class="note">Email and phone are sample placeholders until the real details are ready.</p>
   </div>
   <form id="f">
     <div class="full"><span style="font-size:14px;font-weight:500">I am</span>
@@ -260,7 +290,7 @@ footer .logo{color:var(--ink);font-size:19px}
 <footer class="band"><div class="in">
   <a class="logo" href="#top" aria-label="GetOnTalent home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>GetOn<span>Talent</span></b></a>
   <span>Contract recruitment for Engineering, Technology, Data and AI</span>
-  <span>Dartford, Kent</span>
+  <span>10 Woodbine Pl, London E11 2RH</span>
   <span>© 2026 GetOnTalent</span>
 </div></footer>
 
@@ -287,63 +317,63 @@ const ST=[
 document.getElementById('steps').innerHTML=ST.map((s,n)=>`<li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="${['var(--ink)','var(--gr)','var(--pk)','var(--or)','var(--ink)'][n]}"/>${Array.from({length:5-n},(_,j)=>`<circle cx="${22+(j-(4-n)/2)*6}" cy="22" r="2.4" fill="var(--bg)"/>`).join('')}</svg><div><b>${s[0]}</b><span>${s[1]}</span></div></li>`).join('');
 
 const pipe=document.getElementById('pipe');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let first=true;
 const drawPipe=()=>{
   const W=pipe.clientWidth,H=pipe.clientHeight,narrow=W<620;
   let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
   const poolW=W*(narrow?.36:.32),gx=W*(narrow?.42:.52),endX=W*(narrow?.86:.85),cy=H*.5;
   const names=narrow?['AI','Cloud','Software','Integration','Data']:['AI consultants','Cloud','Software','Integration','Data & Analytics'];
   const GC=['var(--or)','var(--gr)','var(--pk)','var(--ink)','var(--gr)'];const gY=names.map((_,i)=>H*(.12+i*.19));
-  let o='';
+  const DC=['var(--gr)','var(--pk)','var(--ink)'];
+  const sp=Math.min(64,H*.22),picks=[0,1,2].map(j=>[endX+(j==1?18:0),cy+(j-1)*sp]);
+  let o='<g class="pool">';
   const n=narrow?110:220;
-  for(let i=0;i<n;i++){const x=8+r()*(poolW-16),y=10+r()*(H-20);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.2+r()*2.6).toFixed(1)}" fill="${['var(--gr)','var(--pk)','var(--ink)'][i%3]}" opacity="${(.5+r()*.45).toFixed(2)}"/>`}
+  for(let i=0;i<n;i++){const x=8+r()*(poolW-16),y=10+r()*(H-20);o+=`<circle class="fl" style="animation-delay:-${(r()*6).toFixed(2)}s;animation-duration:${(4+r()*4).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.2+r()*2.6).toFixed(1)}" fill="${DC[i%3]}" opacity="${(.5+r()*.45).toFixed(2)}"/>`}
+  o+='</g>';
+  let lanes='',parts='';
   gY.forEach((y,i)=>{
-    o+=`<path class="flow" d="M${poolW} ${(H*(.15+i*.17)).toFixed(1)} C ${poolW+60} ${y} ${gx-80} ${y} ${gx-12} ${y}" fill="none" stroke="var(--skyink)" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 9"/>`;
-    o+=`<path d="M${gx+12} ${y} C ${gx+90} ${y} ${endX-110} ${cy} ${endX-40} ${cy}" fill="none" stroke="var(--skyink)" stroke-opacity=".5" stroke-width="2.5"/>`;
-    o+=`<rect x="${gx-12}" y="${y-13}" width="24" height="26" rx="6" fill="${GC[i]}"/>`;
+    const sy=(H*(.15+i*.17)).toFixed(1),pk=picks[[0,1,1,2,2][i]];
+    lanes+=`<path id="in${i}" class="flow" d="M${poolW} ${sy} C ${poolW+60} ${y} ${gx-80} ${y} ${gx-12} ${y}" fill="none" stroke="var(--skyink)" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 9"/>`;
+    lanes+=`<path id="out${i}" class="${first&&!calm?'draw':''}" pathLength="1" d="M${gx+12} ${y} C ${gx+90} ${y} ${pk[0]-110} ${pk[1]} ${pk[0]-24} ${pk[1]}" fill="none" stroke="var(--skyink)" stroke-opacity=".5" stroke-width="2.5" style="animation-delay:${(.2+i*.12).toFixed(2)}s"/>`;
+    o+=`<g class="gate" style="animation-delay:${(i*.7).toFixed(1)}s"><rect x="${gx-12}" y="${y-13}" width="24" height="26" rx="6" fill="${GC[i]}"/></g>`;
     o+=`<text x="${gx+20}" y="${y-18}" text-anchor="start">${names[i]}</text>`;
+    if(!calm){
+      for(let k=0;k<4;k++){const d=3.5,b=(i*.7+k*d/4).toFixed(2);
+        parts+=`<circle r="${(3+r()*2).toFixed(1)}" fill="${DC[(i+k)%3]}" opacity="0"><animateMotion dur="${d}s" begin="${b}s" repeatCount="indefinite"><mpath href="#in${i}"/></animateMotion><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.85;1" dur="${d}s" begin="${b}s" repeatCount="indefinite"/></circle>`}
+      const d2=3.5,b2=(i*.7+.9).toFixed(2);
+      parts+=`<circle r="5" fill="var(--or)" opacity="0"><animateMotion dur="${d2}s" begin="${b2}s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.4;.85;1" calcMode="linear"><mpath href="#out${i}"/></animateMotion><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.38;.42;.85;.9" dur="${d2}s" begin="${b2}s" repeatCount="indefinite"/></circle>`;
+    }
   });
-  for(let j=0;j<3;j++){const y=cy+(j-1)*Math.min(64,H*.22),x=endX+(j==1?18:0);
-    o+=`<g class="pick"><circle cx="${x}" cy="${y}" r="22" fill="var(--or)"/><circle cx="${x}" cy="${y-6}" r="7" fill="#1b0d02" opacity=".85"/><path d="M${x-12} ${y+15} a12 10 0 0 1 24 0" fill="#1b0d02" opacity=".85"/></g>`}
-  o+=`<text x="${endX+8}" y="${cy+Math.min(64,H*.22)+48}" text-anchor="middle" font-weight="600">Shortlist</text>`;
+  o=lanes+o+parts;
+  picks.forEach(([x,y],j)=>{
+    o+=`<g class="pick" style="animation-delay:${(j*.5).toFixed(1)}s"><circle cx="${x}" cy="${y}" r="22" fill="var(--or)"/><circle cx="${x}" cy="${y-6}" r="7" fill="#1b0d02" opacity=".85"/><path d="M${x-12} ${y+15} a12 10 0 0 1 24 0" fill="#1b0d02" opacity=".85"/></g>`;
+    o+=`<g class="tick" style="animation-delay:${(1+j*.5).toFixed(1)}s"><circle cx="${x+17}" cy="${y-16}" r="9" fill="var(--gr)" stroke="var(--bg)" stroke-width="2"/><path d="M${x+13} ${y-16} l3 3 l5 -6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  });
+  o+=`<text x="${endX+8}" y="${cy+sp+48}" text-anchor="middle" font-weight="600">Shortlist</text>`;
   o+=`<text x="10" y="${H-6}">${narrow?'Talent pool':'The wider talent pool'}</text>`;
   pipe.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${o}</svg>`;
+  first=false;
 };
 const ro=new ResizeObserver(drawPipe);ro.observe(pipe);
 
-const map=document.getElementById('map');
-const drawMap=()=>{
-  const W=map.clientWidth,H=map.clientHeight;
-  const river=`M0 ${H*.42} C ${W*.2} ${H*.5} ${W*.3} ${H*.32} ${W*.48} ${H*.42} S ${W*.7} ${H*.62} ${W*.85} ${H*.5} S ${W} ${H*.4} ${W} ${H*.4}`;
-  const ring=`<ellipse cx="${W*.4}" cy="${H*.45}" rx="${W*.34}" ry="${H*.38}" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 6"/>`;
-  const dx=W*.72,dy=H*.58;
-  map.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
-    ${ring}
-    <path d="${river}" fill="none" stroke="var(--gr)" stroke-width="14" stroke-linecap="round"/>
-    <circle cx="${W*.3}" cy="${H*.38}" r="8" fill="currentColor"/>
-    <text x="${W*.3}" y="${H*.38-18}" text-anchor="middle" fill="currentColor">Central London</text>
-    <circle cx="${W*.46}" cy="${H*.34}" r="6" fill="currentColor" opacity=".7"/>
-    <text x="${W*.52}" y="${H*.34-16}" text-anchor="middle" fill="currentColor" opacity=".85">Canary Wharf</text>
-    <circle cx="${dx}" cy="${dy}" r="22" fill="var(--or)" opacity=".25"/>
-    <circle cx="${dx}" cy="${dy}" r="11" fill="var(--or)"/>
-    <text x="${dx}" y="${dy+38}" text-anchor="middle" fill="currentColor" font-weight="600">Dartford</text>
-    <text x="${W*.74}" y="${H*.22}" text-anchor="middle" fill="currentColor" opacity=".75">Essex</text>
-    <text x="${W*.86}" y="${H*.85}" text-anchor="middle" fill="currentColor" opacity=".75">Kent</text>
-    <text x="${W*.12}" y="${H*.93}" fill="currentColor" opacity=".75">M25</text>
-  </svg>`;
-};
-const ro2=new ResizeObserver(drawMap);ro2.observe(map);
 
+
+if(!calm&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rv');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.head,.svc article,.steps li,.points,.cg .card,.both .card,.bgrid>*,.qa details,.cgrid>*').forEach((el,k)=>{const r=el.getBoundingClientRect();if(r.top>innerHeight){el.style.animationDelay=((k%5)*.08)+'s';io.observe(el)}});
+}
 const f=document.getElementById('f'),ok=document.getElementById('ok');
 f.addEventListener('submit',e=>{e.preventDefault();
   const nm=document.getElementById('nm').value.trim(),sp=document.getElementById('sp').value;
   const who=document.getElementById('who-c').checked?'Contractor registration':'Hiring enquiry';
   const body=[`Name: ${nm}`,`Email: ${document.getElementById('em').value.trim()}`,`Specialism: ${sp}`,`Start: ${document.getElementById('st').value.trim()}`,'',document.getElementById('br').value.trim()].join('\n');
-  const href='mailto:hello@getontalent.example?subject='+encodeURIComponent(`${who}: ${sp}`)+'&body='+encodeURIComponent(body);
+  const href='mailto:mahesh.p@getontalent.com?subject='+encodeURIComponent(`${who}: ${sp}`)+'&body='+encodeURIComponent(body);
   ok.textContent=`Thanks ${nm}. Your ${sp} enquiry is ready. `;
-  const a=document.createElement('a');a.href=href;a.textContent='Open it in your email app';ok.append(a,document.createTextNode(' or email hello@getontalent.example directly.'));
+  const a=document.createElement('a');a.href=href;a.textContent='Open it in your email app';ok.append(a,document.createTextNode(' or email mahesh.p@getontalent.com directly.'));
   ok.hidden=false;
 });
 }
 </script>
-</body>
-</html>
+
+</body></html>
